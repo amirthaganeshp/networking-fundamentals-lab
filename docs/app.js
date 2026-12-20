@@ -68,19 +68,28 @@ function renderSubnet() {
   if (octIdx === -1) octIdx = Math.min(3, Math.floor((prefix - 1) / 8));
   const interesting = maskOcts[octIdx];
   const magic = 256 - interesting;
-  const octLabel = ['1st', '2nd', '3rd', '4th'][octIdx];
-  const netOctBits = Math.max(0, Math.min(8, prefix - octIdx * 8));
-  const octBin = ipOcts[octIdx].toString(2).padStart(8, '0');
-  const bitBoxes = [...octBin].map((b, i) => {
-    const isNet = i < netOctBits;
-    return `<rect x="${18 + i * 44}" y="42" width="38" height="32" rx="5" fill="${isNet ? 'rgba(56,189,248,0.22)' : 'rgba(251,146,60,0.22)'}" stroke="${isNet ? '#38bdf8' : '#fb923c'}"/><text x="${37 + i * 44}" y="62" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">${b}</text><text x="${37 + i * 44}" y="90" text-anchor="middle" fill="${isNet ? '#38bdf8' : '#fb923c'}" font-size="9">${isNet ? 'NET' : 'HOST'}</text>`;
+  const octLabels = ['1st', '2nd', '3rd', '4th'];
+  const octRows = ipOcts.map((octVal, oIdx) => {
+    const maskVal = maskOcts[oIdx];
+    const netCount = Math.max(0, Math.min(8, prefix - oIdx * 8));
+    const binStr = octVal.toString(2).padStart(8, '0');
+    const y = 40 + oIdx * 34;
+    const tag = netCount === 8 ? 'ALL NET' : netCount === 0 ? 'ALL HOST' : `SPLIT · Magic ${256 - maskVal}`;
+    const tagCol = netCount === 8 ? '#38bdf8' : netCount === 0 ? '#f87171' : '#fbbf24';
+    const boxes = [...binStr].map((b, i) => {
+      const isNet = i < netCount;
+      const fill = isNet ? 'rgba(56,189,248,0.22)' : 'rgba(248,113,113,0.22)';
+      const stroke = isNet ? '#38bdf8' : '#f87171';
+      return `<rect x="${126 + i * 24}" y="${y}" width="21" height="22" rx="4" fill="${fill}" stroke="${stroke}"/><text x="${136.5 + i * 24}" y="${y + 15}" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">${b}</text>`;
+    }).join('');
+    return `<text x="8" y="${y + 15}" fill="var(--muted)" font-size="10">${octLabels[oIdx]}: IP ${octVal}</text><text x="72" y="${y + 15}" fill="${tagCol}" font-size="10" font-weight="700">/${maskVal}</text>${boxes}<text x="322" y="${y + 15}" fill="${tagCol}" font-size="9.5" font-weight="700">${tag}</text>`;
   }).join('');
 
   document.getElementById('subSvg').innerHTML = `
-    <svg viewBox="0 0 385 112">
-      <text x="18" y="20" fill="var(--text)" font-size="11" font-weight="700">${octLabel} Octet Binary (${ipOcts[octIdx]}) · Magic Number = 256 − ${interesting} = ${magic}</text>
-      <text x="18" y="34" fill="var(--muted)" font-size="9.5">Network bits (blue) stay fixed · Host bits (orange) toggle 0→1 for Net/Broadcast</text>
-      ${bitBoxes}
+    <svg viewBox="0 0 420 184">
+      <text x="8" y="16" fill="var(--text)" font-size="11" font-weight="700">All 4 Octets (32 Bits) · Magic Number = 256 − ${interesting} = ${magic} (${octLabels[octIdx]} octet)</text>
+      <text x="8" y="30" fill="var(--muted)" font-size="9.5">Blue = Network (locked) · Red = Host (changeable for IPs in this subnet)</text>
+      ${octRows}
     </svg>`;
 
   document.getElementById('subCards').innerHTML = [
