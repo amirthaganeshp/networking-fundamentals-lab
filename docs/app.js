@@ -23,6 +23,20 @@ function renderVis() {
   document.getElementById('visCaption').textContent = cur.cap;
 }
 
+// --- 0B. Embedded Scrollable PDF Slide Decks ---
+let deckId = 'arch';
+const PDF_DECKS = [
+  { id: 'arch', lbl: 'Computer Networking Architecture', src: 'assets/Computer_Networking_Architecture.pdf', desc: 'Full architecture deck covering physical/link layers, routing, VLANs, and security.' },
+  { id: 'encap', lbl: 'Network Data Encapsulation', src: 'assets/Network_Data_Encapsulation.pdf', desc: 'Step-by-step encapsulation & decapsulation from application data to bits.' },
+];
+function renderDecks() {
+  document.getElementById('deckTabs').innerHTML = PDF_DECKS.map((d) => `<button type="button" class="seg-btn ${d.id === deckId ? 'active' : ''}" data-id="${d.id}">${d.lbl}</button>`).join('');
+  document.getElementById('deckTabs').querySelectorAll('.seg-btn').forEach((b) => b.addEventListener('click', () => { deckId = b.dataset.id; renderDecks(); }));
+  const cur = PDF_DECKS.find((d) => d.id === deckId);
+  document.getElementById('deckActions').innerHTML = `<span style="color:var(--muted);">${cur.desc}</span> <a class="btn-outline" href="${cur.src}" target="_blank" rel="noopener">Open / Download PDF ↗</a>`;
+  document.getElementById('deckViewer').innerHTML = `<iframe src="${cur.src}" title="${cur.lbl}" style="width:100%;height:640px;border:1px solid var(--border);border-radius:8px;background:#ffffff;"></iframe>`;
+}
+
 // --- 1. Live Binary & Magic Number Subnet Calculator ---
 function ipToInt(ipStr) {
   const parts = ipStr.split('.').map(Number);
@@ -167,12 +181,13 @@ const MODS = [
   ['03_acls_and_ssh_hardening', 'Standard Named ACLs, Implicit Deny & 6-step SSH v2 hardening', `${TREE}/03_acls_and_ssh_hardening`],
   ['04_ngfw_and_dpi', 'Stateful zones, IPS, User ID, App ID (DPI) & HTTPS TLS inspection', `${TREE}/04_ngfw_and_dpi`],
   ['networking_tools.py', 'Python CLI: Subnet, OSPF Cost & ACL rule evaluator', `${BLOB}/networking_tools.py`],
-  ['Computer_Networking_Architecture.pdf ↗', 'Google Drive slide deck on architecture & routing', 'https://drive.google.com/file/d/1lkKX86el9QtpneM4CSxQQUWv0sNTEeWA/view?usp=drivesdk'],
-  ['Network_Data_Encapsulation.pdf ↗', 'Google Drive slide deck on encapsulation & layers', 'https://drive.google.com/file/d/1bYDcUkvGnycQ6deuQQLwqLHyf42izg0V/view?usp=drivesdk'],
+  ['Computer_Networking_Architecture.pdf', 'Local PDF slide deck inside docs/assets/', `${BLOB}/docs/assets/Computer_Networking_Architecture.pdf`],
+  ['Network_Data_Encapsulation.pdf', 'Local PDF slide deck inside docs/assets/', `${BLOB}/docs/assets/Network_Data_Encapsulation.pdf`],
 ];
 document.getElementById('modGrid').innerHTML = MODS.map(([n, d, url]) => `<a class="card" href="${url}" target="_blank" rel="noopener"><strong>${n.includes('↗') ? n : `${n} ↗`}</strong><span>${d}</span></a>`).join('');
 
 renderVis();
+renderDecks();
 renderSubnet();
 renderOspf();
 renderAcl();

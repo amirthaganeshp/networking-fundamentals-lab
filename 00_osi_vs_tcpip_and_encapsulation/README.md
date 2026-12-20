@@ -6,9 +6,9 @@ When you type `youtube.com` and press Enter, your HTTP request travels downward 
 
 ---
 
-## Reference Decks (Google Drive)
-- [Computer Networking Architecture (PDF)](https://drive.google.com/file/d/1lkKX86el9QtpneM4CSxQQUWv0sNTEeWA/view?usp=drivesdk)
-- [Network Data Encapsulation (PDF)](https://drive.google.com/file/d/1bYDcUkvGnycQ6deuQQLwqLHyf42izg0V/view?usp=drivesdk)
+## Attached Presentation Decks (Local PDF Files)
+- [Computer_Networking_Architecture.pdf](../docs/assets/Computer_Networking_Architecture.pdf)
+- [Network_Data_Encapsulation.pdf](../docs/assets/Network_Data_Encapsulation.pdf)
 
 ---
 

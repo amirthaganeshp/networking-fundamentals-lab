@@ -21,9 +21,9 @@ From **electrical signals & fiber light (Layer 1)** to **MAC switching & VLANs (
 | `04_ngfw_and_dpi/` | [README.md](04_ngfw_and_dpi/README.md) — Stateful session tables, Security Zones, IPS, User ID, App ID (DPI) & HTTPS TLS inspection |
 | `networking_tools.py` | Pure-Python CLI & module: Subnet calculator, OSPF Cost calculator, Standard ACL evaluator |
 
-### Attached Presentation PDFs (Google Drive)
-- [Computer_Networking_Architecture.pdf](https://drive.google.com/file/d/1lkKX86el9QtpneM4CSxQQUWv0sNTEeWA/view?usp=drivesdk)
-- [Network_Data_Encapsulation.pdf](https://drive.google.com/file/d/1bYDcUkvGnycQ6deuQQLwqLHyf42izg0V/view?usp=drivesdk)
+### Attached Presentation PDFs (In Repository)
+- [Computer_Networking_Architecture.pdf](docs/assets/Computer_Networking_Architecture.pdf)
+- [Network_Data_Encapsulation.pdf](docs/assets/Network_Data_Encapsulation.pdf)
 
 ## Quickstart
 
