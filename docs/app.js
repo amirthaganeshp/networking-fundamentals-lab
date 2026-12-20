@@ -60,33 +60,36 @@ function renderSubnet() {
   const netInt = (ipInt & maskInt) >>> 0;
   const bcastInt = (netInt | wildInt) >>> 0;
   const hostBits = 32 - prefix;
-  const usable = Math.max(0, 2 ** hostBits - 2);
+  const totalIps = 2 ** hostBits;
+  const usable = Math.max(0, totalIps - 2);
+  const ipOcts = intToIp(ipInt).split('.').map(Number);
   const maskOcts = intToIp(maskInt).split('.').map(Number);
-  const interesting = maskOcts.find((o) => o !== 0 && o !== 255) || 0;
-  const magic = interesting ? 256 - interesting : 256;
-
-  // Binary bar for the last octet (most common /24-/30)
-  const netOctBits = Math.max(0, Math.min(8, prefix - 24));
-  const lastBin = (ipInt & 255).toString(2).padStart(8, '0');
-  const bitBoxes = [...lastBin].map((b, i) => {
+  let octIdx = maskOcts.findIndex((o) => o !== 0 && o !== 255);
+  if (octIdx === -1) octIdx = Math.min(3, Math.floor((prefix - 1) / 8));
+  const interesting = maskOcts[octIdx];
+  const magic = 256 - interesting;
+  const octLabel = ['1st', '2nd', '3rd', '4th'][octIdx];
+  const netOctBits = Math.max(0, Math.min(8, prefix - octIdx * 8));
+  const octBin = ipOcts[octIdx].toString(2).padStart(8, '0');
+  const bitBoxes = [...octBin].map((b, i) => {
     const isNet = i < netOctBits;
     return `<rect x="${18 + i * 44}" y="42" width="38" height="32" rx="5" fill="${isNet ? 'rgba(56,189,248,0.22)' : 'rgba(251,146,60,0.22)'}" stroke="${isNet ? '#38bdf8' : '#fb923c'}"/><text x="${37 + i * 44}" y="62" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">${b}</text><text x="${37 + i * 44}" y="90" text-anchor="middle" fill="${isNet ? '#38bdf8' : '#fb923c'}" font-size="9">${isNet ? 'NET' : 'HOST'}</text>`;
   }).join('');
 
   document.getElementById('subSvg').innerHTML = `
     <svg viewBox="0 0 385 112">
-      <text x="18" y="20" fill="var(--text)" font-size="11" font-weight="700">4th Octet Binary (${ipInt & 255}) · Magic Number = 256 − ${interesting} = ${magic}</text>
+      <text x="18" y="20" fill="var(--text)" font-size="11" font-weight="700">${octLabel} Octet Binary (${ipOcts[octIdx]}) · Magic Number = 256 − ${interesting} = ${magic}</text>
       <text x="18" y="34" fill="var(--muted)" font-size="9.5">Network bits (blue) stay fixed · Host bits (orange) toggle 0→1 for Net/Broadcast</text>
       ${bitBoxes}
     </svg>`;
 
   document.getElementById('subCards').innerHTML = [
-    ['Network Address', intToIp(netInt)],
-    ['Broadcast Address', intToIp(bcastInt)],
-    ['Usable IP Range', `${intToIp(netInt + 1)} – ${intToIp(bcastInt - 1)}`],
-    ['Usable Hosts (2^h − 2)', `${usable} (h = ${hostBits} bits)`],
-    ['Subnet Mask', intToIp(maskInt)],
-    ['Wildcard Mask (ACL)', intToIp(wildInt)],
+    ['Network Address', `${intToIp(netInt)}<br><small style="color:var(--muted);">First IP — identifies the subnet (all host bits = 0; reserved).</small>`],
+    ['Broadcast Address', `${intToIp(bcastInt)}<br><small style="color:var(--muted);">Last IP — reaches every device in subnet (all host bits = 1; reserved).</small>`],
+    ['Usable IP Range', `${intToIp(netInt + 1)} – ${intToIp(bcastInt - 1)}<br><small style="color:var(--muted);"><strong>${usable.toLocaleString()} usable</strong> out of ${totalIps.toLocaleString()} total IPs.</small>`],
+    ['Total vs Usable IPs (2^h)', `${totalIps.toLocaleString()} total · ${usable.toLocaleString()} usable<br><small style="color:var(--muted);">h = ${hostBits} host bits (subtract 2 for Network + Broadcast).</small>`],
+    ['Subnet Mask', `${intToIp(maskInt)}<br><small style="color:var(--muted);">Splits IP into ${prefix} Network bits and ${hostBits} Host bits.</small>`],
+    ['Wildcard Mask (ACL)', `${intToIp(wildInt)}<br><small style="color:var(--muted);">Inverse mask (255 − mask) used in Cisco ACL/OSPF rules.</small>`],
   ].map(([k, v]) => `<div class="card"><strong>${k}</strong><span>${v}</span></div>`).join('');
 }
 document.getElementById('subInput').addEventListener('input', renderSubnet);
