@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fundamentals of Computer Networking | Interactive Visual Lab</title>
+  <meta name="description" content="OSI vs TCP/IP visual gallery, Binary & Magic Number Subnetting Calculator, Static vs OSPF Cost Simulator, Standard ACL Evaluator, SSH v2 & NGFW DPI.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261220">
+  <script>try{var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);}catch(e){}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <div class="brand-group">
+        <a class="back-link" href="https://amirthaganeshp.github.io/">← Portfolio</a>
+        <span class="sep">/</span>
+        <span class="brand-title">Networking Fundamentals Lab</span>
+      </div>
+      <div class="top-actions">
+        <a class="btn-outline" href="https://github.com/amirthaganeshp/networking-fundamentals-lab" target="_blank" rel="noopener">GitHub Repo →</a>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle theme">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">OSI vs TCP/IP · Encapsulation · Subnetting · OSPF · ACL &amp; SSH v2 · NGFW DPI</p>
+      <h1>Fundamentals of Computer Networking</h1>
+      <p class="lead">
+        Trace what happens when you type <code>youtube.com</code> — from <strong>Layer 1 bits &amp; fiber light</strong>, <strong>Layer 2 MAC switching &amp; VLANs</strong>, <strong>Layer 3 IP subnetting &amp; OSPF routing</strong>, <strong>Layer 4 TCP/UDP ports</strong>, to <strong>ACLs, SSH v2, and Next-Gen Firewalls</strong>.
+      </p>
+      <div class="chap-pills">
+        <a href="#chVisuals">0. Architecture Visuals (OSI / TCP-IP)</a>
+        <a href="#chSubnet">1. Live Subnet Calculator</a>
+        <a href="#chOspf">2. OSPF Cost &amp; Routing</a>
+        <a href="#chAcl">3. ACL Evaluator &amp; SSH v2</a>
+        <a href="#chNgfw">4. NGFW Stateful &amp; TLS DPI</a>
+        <a href="#chMods">5. Markdown Guides &amp; PDFs</a>
+      </div>
+    </section>
+
+    <section id="chVisuals" class="panel section">
+      <div class="sec-head row-between">
+        <div>
+          <h2>0. Visual Networking Architecture &amp; OSI vs TCP/IP Gallery</h2>
+          <p>Switch between the 4 visual reference plates covering encapsulation, MAC/IP/Port flow, and OSI 7-layer vs TCP/IP 4-layer mapping.</p>
+        </div>
+        <div id="visTabs" class="seg-buttons"></div>
+      </div>
+      <div id="visStage" class="chart-wrap"></div>
+      <div id="visCaption" class="meta-bar"></div>
+    </section>
+
+    <section id="chSubnet" class="panel section">
+      <div class="sec-head row-between">
+        <div>
+          <h2>1. Live Binary Decomposition &amp; Magic Number Subnet Calculator</h2>
+          <p>Enter any IPv4 CIDR address (e.g., <code>192.168.1.54/28</code>, <code>10.0.15.200/26</code>) to inspect bit boundaries, block size &amp; usable hosts.</p>
+        </div>
+      </div>
+      <div class="inline-controls">
+        <label>IPv4 / CIDR:
+          <input id="subInput" type="text" value="192.168.1.54/28">
+        </label>
+        <div class="seg-buttons">
+          <button type="button" class="seg-btn sub-preset" data-v="192.168.1.54/28">/28 Example</button>
+          <button type="button" class="seg-btn sub-preset" data-v="10.0.15.200/26">/26 (Magic 64)</button>
+          <button type="button" class="seg-btn sub-preset" data-v="172.16.4.130/25">/25 (Magic 128)</button>
+          <button type="button" class="seg-btn sub-preset" data-v="192.168.50.1/30">/30 (PtP Link)</button>
+        </div>
+      </div>
+      <div class="two-col">
+        <div>
+          <div id="subSvg" class="chart-wrap" style="margin-bottom:10px;"></div>
+          <div id="subCards" class="card-grid"></div>
+        </div>
+        <div class="chart-wrap">
+          <img class="plate-img" src="assets/subnetting_simplified.png" alt="Subnetting Simplified: Binary Decomposition vs Magic Number">
+        </div>
+      </div>
+    </section>
+
+    <section class="section two-col">
+      <div id="chOspf" class="panel">
+        <div class="sec-head row-between">
+          <div>
+            <h2>2. OSPF Reference Bandwidth &amp; Cost Simulator</h2>
+            <p>See why Cisco's default <code>100 Mbps</code> ties FastEthernet and GigabitEthernet at Cost = 1.</p>
+          </div>
+          <div id="ospfTabs" class="seg-buttons"></div>
+        </div>
+        <div id="ospfSvg" class="chart-wrap"></div>
+        <div id="ospfMeta" class="meta-bar"></div>
+      </div>
+
+      <div id="chAcl" class="panel">
+        <div class="sec-head">
+          <h2>3. Standard ACL First-Match &amp; Implicit Deny Tester</h2>
+          <p>Trace <code>BLOCK_PAOLO</code> top-down with Source IP matching and wildcard masks.</p>
+        </div>
+        <div class="inline-controls">
+          <label>Source IP:
+            <select id="aclIp">
+              <option value="192.168.10.2">192.168.10.2 (Allowed Host)</option>
+              <option value="192.168.10.55">192.168.10.55 (Subnet Host)</option>
+              <option value="10.0.0.5">10.0.0.5 (External Subnet)</option>
+            </select>
+          </label>
+          <label><input id="aclPermitAny" type="checkbox" checked> Include <code>20 permit any</code></label>
+        </div>
+        <div id="aclTrace"></div>
+        <pre class="term" style="margin-top:8px;">SSH v2 Hardening (Port 22 vs Telnet 23):
+hostname SW2 → ip domain-name lab.com → crypto key generate rsa (1024+)
+ip ssh version 2 → username admin secret ... → line vty 0 15: login local &amp; transport input ssh</pre>
+      </div>
+    </section>
+
+    <section id="chNgfw" class="panel section">
+      <div class="sec-head row-between">
+        <div>
+          <h2>4. Stateless ACL vs Stateful Firewall vs NGFW HTTPS DPI</h2>
+          <p>Switch security architectures to see session tracking, zones, Layer-7 App ID, and TLS decryption in action.</p>
+        </div>
+        <div id="fwTabs" class="seg-buttons"></div>
+      </div>
+      <div class="two-col">
+        <div id="fwSvg" class="chart-wrap"></div>
+        <div id="fwCards" class="card-grid"></div>
+      </div>
+    </section>
+
+    <section id="chMods" class="section panel">
+      <div class="sec-head">
+        <h2>5. Curriculum Guides, Python Calculators &amp; Drive PDF Decks</h2>
+        <p>Click any card to open the full illustrated Markdown guide, Python test suite, or Google Drive presentation PDF.</p>
+      </div>
+      <div id="modGrid" class="card-grid"></div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>Built from <a href="https://github.com/amirthaganeshp/networking-fundamentals-lab" target="_blank" rel="noopener">networking-fundamentals-lab</a> · Amirtha Ganesh Pugazhendhi</span>
+  </footer>
+  <script src="app.js?v=20261220" defer></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+[project]
+name = "networking-fundamentals-lab"
+version = "0.1.0"
+description = "Visual Fundamentals of Computer Networking: OSI vs TCP/IP, 4-layer encapsulation, Binary & Magic Number subnetting, Static/OSPF routing, ACLs, SSH v2, and NGFWs."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
